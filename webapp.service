@@ -1,0 +1,20 @@
+[Unit]
+Description=Gunicorn instance for Flask Web App
+After=network.target
+
+[Service]
+User=root
+Group=www-data
+WorkingDirectory=/root/.openclaw/workspace/webapp
+Environment="PATH=/root/.openclaw/workspace/webapp/venv/bin"
+ExecStart=/root/.openclaw/workspace/webapp/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:5000 \
+    --access-logfile /var/log/webapp/access.log \
+    --error-logfile /var/log/webapp/error.log \
+    app:app
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
